@@ -23,7 +23,7 @@ OP_EXCLUDE_SELL = []                    # 자동 매도 제외(계속 보유) �
 OP_ONLY_MARKETS = []                    # 테스트용: 지정한 종목만 거래 (비우면 전체) 예: ["BTC","DOGE"]
 
 # ----- 자금 / 포지션 한도 -----
-OP_CAPITAL_KRW = 100000                 # 봇이 운용할 원화 금액
+OP_CAPITAL_KRW = 5000000                 # 봇이 운용할 원화 금액
 OP_MAX_POSITION_KRW = 1000000           # 한 종목 매수 금액 상한(원), 0=사용 안 함
 OP_MAX_ORDER_KRW = 2000000              # 1회 주문 안전 상한(원)
 OP_MIN_ORDER_KRW = 5000                 # 업비트 최소 주문금액
