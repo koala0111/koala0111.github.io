@@ -19,6 +19,7 @@ OP_IS_SELL = 1                          # 매도 허용 (0이면 손절 포함 �
 OP_FORCE_STOP_WHEN_SELL_OFF = 0         # 1이면 매도 OFF 중에도 손절(스탑) 매도는 실행
 OP_EXCLUDE_BUY = []                     # 매수 제외 종목 예: ["BTC","XRP"]
 OP_EXCLUDE_SELL = []                    # 자동 매도 제외(계속 보유) 종목 예: ["BTC"]
+OP_ONLY_MARKETS = []                    # 테스트용: 지정한 종목만 거래 (비우면 전체) 예: ["BTC","DOGE"]
 
 # ----- 자금 / 포지션 한도 -----
 OP_CAPITAL_KRW = 100000                 # 봇이 운용할 원화 금액
@@ -36,8 +37,8 @@ OP_PERIOD_UNIT = "days"                 # 지표 기간 해석: days=일 단위�
 OP_TOP_N = 15                           # 거래 종목 수 (24h 거래대금 상위)
 OP_MIN_24H_VALUE_KRW = 5000000000       # 24h 거래대금 최소(원)
 OP_REGIME_MARKET = "KRW-BTC"            # 시장 국면 판단 기준 코인
-OP_USE_REGIME_FILTER = 1                # 국면 필터(BTC<이평선이면 현금)
-OP_REGIME_MA = 150                      # 국면 이동평균 기간
+OP_USE_REGIME_FILTER = 1                # 국면 필터 사용 여부 설정(BTC<이평선이면 현금)
+OP_REGIME_MA = 20                      # 국면 이동평균 기간(일)
 OP_BREAKOUT_N = 20                      # 돌파 기간
 OP_TREND_EMA = 50                       # 추세 EMA 기간
 OP_MOM_N = 30                           # 모멘텀 기간
@@ -53,4 +54,3 @@ OP_SLIPPAGE = 0.005                     # 슬리피지 가정(편도, 사이징/
 OP_PRINT_DEBUG = 0                      # 판단 과정 상세 print
 OP_SAVE_ANALYSIS = 1                    # 신호/체결 분석 기록 저장
 OP_GITHUB_UPLOAD = 1                    # 거래 결과를 GitHub(koala0111.github.io/upbit_bot/)에 업로드
-
