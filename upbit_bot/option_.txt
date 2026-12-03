@@ -14,7 +14,7 @@ OP_ACCOUNT_REFRESH_SEC = 60             # 업비트 계좌 조회(GUI 표시) �
 OP_UPLOAD_MIN_SEC = 120                 # GitHub 업로드 최소 간격
 
 # ----- 거래 ON/OFF · 제외 종목  (종목은 KRW- 없이, 대문자) -----
-OP_LIVE = 0                             # 1=실제 주문, 0=모의(주문 안 나감)
+OP_LIVE = 1                             # 1=실제 주문, 0=모의(주문 안 나감)
 OP_IS_BUY = 1                           # 신규 매수 허용
 OP_IS_SELL = 1                          # 매도 허용 (0이면 손절 포함 자동 매도 중지)
 OP_FORCE_STOP_WHEN_SELL_OFF = 0         # 1이면 매도 OFF 중에도 손절(스탑) 매도는 실행
@@ -23,23 +23,25 @@ OP_EXCLUDE_SELL = []                    # 자동 매도 제외(계속 보유) �
 OP_ONLY_MARKETS = []                    # 테스트용: 지정한 종목만 거래 (비우면 전체) 예: ["BTC","DOGE"]
 
 # ----- 자금 / 포지션 한도 -----
-OP_CAPITAL_KRW = 5000000                 # 봇이 운용할 원화 금액
-OP_MAX_POSITION_KRW = 1000000           # 한 종목 매수 금액 상한(원), 0=사용 안 함
-OP_MAX_ORDER_KRW = 2000000              # 1회 주문 안전 상한(원)
+OP_CAPITAL_KRW = 2000000                 # 봇이 운용할 원화 금액
+OP_MAX_POSITION_KRW = 300000           # 한 종목 매수 금액 상한(원), 0=사용 안 함
+OP_MAX_ORDER_KRW = 100000              # 1회 주문 안전 상한(원)
 OP_MIN_ORDER_KRW = 5000                 # 업비트 최소 주문금액
 OP_MAX_POSITIONS = 10                   # 동시 보유 종목 수
-OP_MAX_WEIGHT = 1.0                     # 한 종목 최대 비중(1.0=사용 안 함)
+OP_MAX_WEIGHT = 0.2                     # 한 종목 최대 비중(1.0=사용 안 함). 1.0이면 한종목당 매수 상한이 총투자금액(100%)이라는 의미임
 OP_MAX_EXPOSURE = 0.8                   # 총 투자 비중 상한
 OP_RISK_PER_TRADE = 0.01                # 1회 손절 시 계좌 손실 비율
 
 # ----- 전략 (4시간봉 추세추종) -----
 OP_TIMEFRAME = "4h"                     # 캔들 단위 (4시간봉)
-OP_PERIOD_UNIT = "days"                 # 진입/청산 지표 기간 해석(국면 제외): days=일, bars=캔들 개수
+OP_PERIOD_UNIT = "bars"                 # 진입/청산 지표 기간 해석(국면 제외): days=일, bars=캔들 개수
 OP_TOP_N = 15                           # 거래 종목 수 (24h 거래대금 상위)
 OP_MIN_24H_VALUE_KRW = 5000000000       # 24h 거래대금 최소(원)
+OP_AUTO_EXCLUDE_STABLE = 1              # 1=가격이 거의 고정된 스테이블코인 자동 제외 (USDT/USDC 외 신규 상장분 포함)
+OP_STABLE_RANGE = 0.25                  # 52주 (최고-최저)/최저 가 이 값 미만이면 스테이블코인으로 간주
 OP_REGIME_MARKET = "KRW-BTC"            # 시장 국면 판단 기준 코인
 OP_USE_REGIME_FILTER = 1                # 국면 필터(BTC<이평선이면 현금)
-OP_REGIME_MA = 10                      # 국면 이동평균 기간(일). OP_PERIOD_UNIT 과 무관하게 항상 일 단위
+OP_REGIME_MA = 30                      # 국면 이동평균 기간(일). OP_PERIOD_UNIT 과 무관하게 항상 일 단위
 OP_BREAKOUT_N = 20                      # 돌파 기간
 OP_TREND_EMA = 50                       # 추세 EMA 기간
 OP_MOM_N = 30                           # 모멘텀 기간
