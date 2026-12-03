@@ -34,7 +34,7 @@ OP_RISK_PER_TRADE = 0.01                # 1회 손절 시 계좌 손실 비율
 
 # ----- 전략 (4시간봉 추세추종) -----
 OP_TIMEFRAME = "4h"                     # 캔들 단위 (4시간봉)
-OP_PERIOD_UNIT = "bars"                 # 진입/청산 지표 기간 해석(국면 제외): days=일, bars=캔들 개수
+OP_PERIOD_UNIT = "days"                 # 진입/청산 지표 기간 해석(국면 제외): days=일, bars=캔들 개수
 OP_TOP_N = 15                           # 거래 종목 수 (24h 거래대금 상위)
 OP_MIN_24H_VALUE_KRW = 5000000000       # 24h 거래대금 최소(원)
 OP_AUTO_EXCLUDE_STABLE = 1              # 1=가격이 거의 고정된 스테이블코인 자동 제외 (USDT/USDC 외 신규 상장분 포함)
