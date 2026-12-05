@@ -1,73 +1,82 @@
-############## Option From File
+# ============================================================================
+# upbit_bot 옵션 파일  (프로그램 실행 중 OP_THREAD_TIMER_LOADOPTION 초마다 다시 읽음 -> 저장하면 곧바로 적용)
+# 읽는 순서: 웹(https://koala0111.github.io/upbit_bot/option.txt) -> exe 옆의 option.txt -> 코드 기본값
+# 형식: 이름 = 값   (# 뒤는 주석). 잘못된 값은 그 줄만 무시되고 이전 값이 유지됩니다.
+# ★ 실거래는 OP_LIVE = 1 일 때만 주문이 나갑니다. 0 이면 모의(PAPER)로만 동작합니다.
+# ============================================================================
 
-# Timer 각 쓰레드의 타임을 설정 (초)
-OP_THREAD_TIMER_LOADOPTION = 600
-OP_THREAD_TIMER_ACCOUNT = 1
-OP_THREAD_TIMER_LIST_UPDATE = 600
-OP_THREAD_TIMER_SELL = 600
-OP_THREAD_TIMER_BUY = 600
+# ----- 주기(초) -----
+OP_THREAD_TIMER_LOADOPTION = 10         # 옵션 파일 재확인 주기
+OP_POLL_SEC = 30                        # 보유 종목 손절 감시 주기 (시세 1회 호출)
+OP_DECISION_DELAY_SEC = 90              # 캔들 마감 후 판단까지 대기
+OP_PRINT_STATUS_SEC = 60                # 상태 요약 print 주기
+OP_ACCOUNT_REFRESH_SEC = 60             # 업비트 계좌 조회(GUI 표시) 주기
+OP_UPLOAD_MIN_SEC = 120                 # GitHub 업로드 최소 간격
 
-# Option for debug and analyze
-OP_PRINT_DEBUG = 0                      # 알고리즘 확인용, 계산 과정을 표시 함
-OP_PRINT_DETAIL = 0                     # 계산 과정 상세 표시
-OP_PRINT_PROGRAM_DEBUG = 0              # 프로그램 디버깅용 표시
-OP_PRINT_ERROR = 0
+# ----- 거래 ON/OFF · 제외 종목  (종목은 KRW- 없이, 대문자) -----
+OP_LIVE = 1                             # 1=실제 주문, 0=모의(주문 안 나감)
+OP_IS_BUY = 1                           # 신규 매수 허용
+OP_IS_SELL = 1                          # 매도 허용 (0이면 손절 포함 자동 매도 중지)
+OP_FORCE_STOP_WHEN_SELL_OFF = 0         # 1이면 매도 OFF 중에도 손절(스탑) 매도는 실행
+OP_EXCLUDE_BUY = []                     # 매수 제외 종목 예: ["BTC","XRP"]
+OP_EXCLUDE_SELL = []                    # 자동 매도 제외(계속 보유) 종목 예: ["BTC"]
+OP_ONLY_MARKETS = []                    # 테스트용: 지정한 종목만 거래 (비우면 전체) 예: ["BTC","DOGE"]
 
+# ----- 자금 / 포지션 한도 -----
+OP_CAPITAL_KRW = 2000000                 # 봇이 운용할 원화 금액
+OP_MAX_POSITION_KRW = 300000           # 한 종목 매수 금액 상한(원), 0=사용 안 함
+OP_MAX_ORDER_KRW = 1500000              # 1회 주문 안전 상한(원)
+OP_MIN_ORDER_KRW = 5000                 # 업비트 최소 주문금액
+OP_MAX_POSITIONS = 10                   # 동시 보유 종목 수
+OP_MAX_WEIGHT = 0.2                     # 한 종목 최대 비중(1.0=사용 안 함). 1.0이면 한종목당 매수 상한이 총투자금액(100%)이라는 의미임
+OP_MAX_EXPOSURE = 0.8                   # 총 투자 비중 상한
+OP_RISK_PER_TRADE = 0.01                # 1회 손절 시 계좌 손실 비율
 
-OP_SAVE_FILE_TRADE_RECORD = 1           # 거래 내용을 엑셀에 저장
+# ----- 전략 (4시간봉 추세추종) -----
+OP_TIMEFRAME = "4h"                     # 캔들 단위 (4시간봉)
+OP_PERIOD_UNIT = "days"                 # 진입/청산 지표 기간 해석(국면 제외): days=일, bars=캔들 개수
+OP_TOP_N = 15                           # 거래 종목 수 (24h 거래대금 상위)
+OP_MIN_24H_VALUE_KRW = 5000000000       # 24h 거래대금 최소(원)
+OP_AUTO_EXCLUDE_STABLE = 1              # 1=가격이 거의 고정된 스테이블코인 자동 제외 (USDT/USDC 외 신규 상장분 포함)
+OP_STABLE_RANGE = 0.25                  # 52주 (최고-최저)/최저 가 이 값 미만이면 스테이블코인으로 간주
+OP_REGIME_MARKET = "KRW-BTC"            # 시장 국면 판단 기준 코인
+OP_USE_REGIME_FILTER = 1                # 국면 필터(BTC<이평선이면 현금)
+OP_REGIME_MA = 30                      # 국면 이동평균 기간(일). OP_PERIOD_UNIT 과 무관하게 항상 일 단위
+OP_BREAKOUT_N = 20                      # 돌파 기간
+OP_TREND_EMA = 50                       # 추세 EMA 기간
+OP_MOM_N = 30                           # 모멘텀 기간
+OP_ATR_N = 14                           # ATR 기간
+OP_ATR_STOP_MULT = 3.0                  # 트레일링 스탑 ATR 배수
+OP_EXIT_EMA = 20                        # 청산 EMA 기간
+OP_DD_HALT = 0.15                       # 계좌 낙폭 한도(자동 중단). 1.0=사실상 끔
+OP_HALT_DAYS = 14                       # 낙폭 한도 발동 후 신규 매수 중단 일수
+OP_FEE = 0.0005                         # 수수료율(편도, 사이징용)
+OP_SLIPPAGE = 0.005                     # 슬리피지 가정(편도, 사이징/모의용)
 
-# 거래 ON/OFF 옵션
-OP_IS_BUY = 0
-OP_IS_SELL = 0
-OP_IS_REBUY = 0                         # 재매수 수행 여부
+# ----- 리밸런싱 전략 (고정금액 유지 / 1시간봉) : 기존 추세추종 전략과 별도로 동작 -----
+OP_RB_ENABLE = 1                        # 1=리밸런싱 전략 사용 (OP_RB_MARKETS 종목만 매매)
+OP_RB_MARKETS = ["SOL"]                      # 리밸런싱 전략 종목 예: ["BTC","ETH"]. 기존 전략은 이 종목을 매수하지 않음
+OP_RB_CAPITAL_KRW = 2000000             # 리밸런싱 전략 운용 원화 (기존 전략 OP_CAPITAL_KRW 와 별도)
+OP_RB_AMOUNT_KRW = 1000000               # 종목당 기준 매수금액(원) - 항상 이 금액을 유지하도록 매매
+OP_RB_LOSS_PCT = 7.0                   # 평가금액이 기준보다 이 %만큼 하락하면 부족분 추가 매수
+OP_RB_GAIN_PCT = 8.0                   # 평가금액이 기준보다 이 %만큼 상승하면 초과분 매도
+OP_RB_MAX_ADDS = 3                      # 연속 추가 매수 최대 횟수 (기준금액 이상으로 회복하면 초기화)
+OP_RB_HARD_STOP_PCT = 25.0              # 투입원금 대비 손실이 이 %이면 전량 정리 (0=사용 안 함)
+OP_RB_COOLDOWN_H = 72                   # 전량 정리 후 재진입 금지 시간(시간)
+OP_RB_USE_TREND = 1                     # 진입 조건: 종가 > 추세 이동평균 이고 모멘텀 > 0 (상승 예상 종목만)
+OP_RB_TREND_MA = 240                    # 추세 이동평균 기간(1시간봉 개수)
+OP_RB_MOM_N = 72                        # 모멘텀 기간(1시간봉 개수)
+OP_RB_USE_REGIME = 1                    # 시장 국면 필터 (기준 코인이 이동평균 아래면 신규/추가 매수 금지)
+OP_RB_REGIME_MARKET = "KRW-BTC"         # 리밸런싱 전략의 시장 국면 기준 코인
+OP_RB_REGIME_DAYS = 20                  # 시장 국면 이동평균 기간(일)
+OP_RB_REGIME_EXIT = 1                   # 국면 OFF 이면 보유분 전량 정리 (하락장 방어)
+OP_RB_IS_BUY = 1                        # 리밸런싱 전략 매수 허용 (신규/추가)
+OP_RB_IS_SELL = 1                       # 리밸런싱 전략 매도 허용 (0이면 일부매도/정리 중지, 방어 정리는 OP_FORCE_STOP_WHEN_SELL_OFF 따름)
+OP_RB_INTRABAR_STOP = 1                 # 1이면 1시간 중간에도 총손실 한도(HARD_STOP) 감시
+OP_RB_POLL_SEC = 60                     # 리밸런싱 보유 종목 시세 확인 주기(초)
+OP_RB_SLIPPAGE = 0.001                  # 리밸런싱 모의 체결 슬리피지(편도)
 
-# List Update, Trade option
-OP_TRADE_LIST_SIZE = 30     #거래 종목 수 
-
-
-OP_CHART_INTERVAL = 'minute5'    # 매매에 사용될 차트의 종류(봉)
-OP_CHART_DATA = 200                                  # 차트를 읽어올 총 데이터 수
-
-#minute1    → 1분봉
-#minute3    → 3분봉
-#minute5    → 5분봉
-#minute10   → 10분봉
-#minute15   → 15분봉
-#minute30   → 30분봉
-#minute60   → 60분봉 (1시간봉)
-#minute240  → 240분봉 (4시간봉)
-#day    → 일봉
-#week   → 주봉
-#month  → 월봉
-
-
-# BUY
-OP_BUY_TOTAL_KRW = 100000                # 1회 매수 금액
-OP_BUY_LIMIT_LOW_PRICE_RATE = 30        #매수가격 제한. 20이면 최근 3일 가격폭에서 하위 20% 이하일 경우만 매수함
-OP_BUY_LIMIT_VARIABILITY_RATE = 5       #매수 제한, 3일간 변동이 5% 이상
-OP_BUY_FUNC = 0                         # 사용할 매수 알고리즘 선택, 0: 단순 매수, 1: 저점 반등 매수, 2: 저점 반등 매수 + 장기 상승 추세 확인, 3: 저점 반등 매수 + 장기 상승 추세 확인 + 단기 상승 추세 확인
-OP_BUY_CHART_LONG_INTERVAL = "day"      #장기 추세 확인용 차트 봉 종류
-OP_BUY_CHART_LONG_DATA = 200            #장기 추세 확인용 차트 데이터 수
-OP_BUY_CHART_SHORT_INTERVAL = "minute5" #단기 추세 확인용 차트 봉 종류
-OP_BUY_CHART_SHORT_DATA = 200           #단기 추세 확인용 차트 데이터 수
-
-# Sell
-OP_SELL_STOP_LOSS_RATE = -25.0    # 손절 기준(%)
-OP_SELL_STOP_TAKE_RATE = 5.0    # 익절 기준(%)
-OP_SELL_FUNC = 0                     # 사용할 매도 알고리즘 선택, 0: 단순 매도, 1: 손절/익절 매도, 2: 손절/익절 + 장기 하락 추세 확인, 3: 손절/익절 + 장기 하락 추세 확인 + 단기 하락 추세 확인
-
-
-# Rebuy 재매수 옵션
-OP_REBUY_PERCENTAGE = -7                # 재매수 비율(%), -8이면 수익률이 -8% 이상 떨어지면 재매수 함
-OP_REBUY_MULTIPLIER = 3              # 재매수 시 가격 증가 배수(예: 2.5배) 예) OP_BUY_TOTAL_KRW의 1배수를 매수함
-OP_REBUY_LIMIT_COUNT = 10              # 재매수 제한 횟수 (예: (1회 매수 금액 1만원), 10이면 재매수 3만원씩 10번. 총금액은 1만원 + 3만원*10 = 31만원
-OP_REBUY_LIMIT_KRW = 1000000        # 1종목당 최대 매수 금액(원)
-
-
-
-# "KRW-" 안붙은 상태로 입력 해야 함.
-# 매수 금지 코인 리스트 (의도적으로 매수 안할 코인),(유의종목, 거래종료 등)   ["BTC","ETH"]
-G_Trade_List_Except_Buy = ["BTT"]
-# 매도 금지 코인 리스트 (계속 보유) ["BTC", "XRP", "ETH"]
-G_Trade_List_Except_Sell = ["BTC", "XRP", "ETH"]
-G_Trade_List_Except_Account = ["APENFT", "DON", "HIFI", "PEPPER","SBD","SOLO","XCORE"]    # 계좌에서 무시 할 코인 리스트 (거래 지원 X)
+# ----- 출력 / 기록 -----
+OP_PRINT_DEBUG = 1                      # 판단 과정 상세 print
+OP_SAVE_ANALYSIS = 1                    # 신호/체결 분석 기록 저장
+OP_GITHUB_UPLOAD = 1                    # 거래 결과를 GitHub(koala0111.github.io/upbit_bot/)에 업로드
