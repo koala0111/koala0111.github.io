@@ -25,7 +25,7 @@ OP_ONLY_MARKETS = []                    # 테스트용: 지정한 종목만 거�
 # ----- 자금 / 포지션 한도 -----
 OP_CAPITAL_KRW = 2000000                 # 봇이 운용할 원화 금액
 OP_MAX_POSITION_KRW = 300000           # 한 종목 매수 금액 상한(원), 0=사용 안 함
-OP_MAX_ORDER_KRW = 100000              # 1회 주문 안전 상한(원)
+OP_MAX_ORDER_KRW = 1500000              # 1회 주문 안전 상한(원)
 OP_MIN_ORDER_KRW = 5000                 # 업비트 최소 주문금액
 OP_MAX_POSITIONS = 10                   # 동시 보유 종목 수
 OP_MAX_WEIGHT = 0.2                     # 한 종목 최대 비중(1.0=사용 안 함). 1.0이면 한종목당 매수 상한이 총투자금액(100%)이라는 의미임
@@ -52,6 +52,29 @@ OP_DD_HALT = 0.15                       # 계좌 낙폭 한도(자동 중단). 1
 OP_HALT_DAYS = 14                       # 낙폭 한도 발동 후 신규 매수 중단 일수
 OP_FEE = 0.0005                         # 수수료율(편도, 사이징용)
 OP_SLIPPAGE = 0.005                     # 슬리피지 가정(편도, 사이징/모의용)
+
+# ----- 리밸런싱 전략 (고정금액 유지 / 1시간봉) : 기존 추세추종 전략과 별도로 동작 -----
+OP_RB_ENABLE = 1                        # 1=리밸런싱 전략 사용 (OP_RB_MARKETS 종목만 매매)
+OP_RB_MARKETS = ["SOL"]                      # 리밸런싱 전략 종목 예: ["BTC","ETH"]. 기존 전략은 이 종목을 매수하지 않음
+OP_RB_CAPITAL_KRW = 2000000             # 리밸런싱 전략 운용 원화 (기존 전략 OP_CAPITAL_KRW 와 별도)
+OP_RB_AMOUNT_KRW = 1000000               # 종목당 기준 매수금액(원) - 항상 이 금액을 유지하도록 매매
+OP_RB_LOSS_PCT = 7.0                   # 평가금액이 기준보다 이 %만큼 하락하면 부족분 추가 매수
+OP_RB_GAIN_PCT = 8.0                   # 평가금액이 기준보다 이 %만큼 상승하면 초과분 매도
+OP_RB_MAX_ADDS = 3                      # 연속 추가 매수 최대 횟수 (기준금액 이상으로 회복하면 초기화)
+OP_RB_HARD_STOP_PCT = 25.0              # 투입원금 대비 손실이 이 %이면 전량 정리 (0=사용 안 함)
+OP_RB_COOLDOWN_H = 72                   # 전량 정리 후 재진입 금지 시간(시간)
+OP_RB_USE_TREND = 1                     # 진입 조건: 종가 > 추세 이동평균 이고 모멘텀 > 0 (상승 예상 종목만)
+OP_RB_TREND_MA = 240                    # 추세 이동평균 기간(1시간봉 개수)
+OP_RB_MOM_N = 72                        # 모멘텀 기간(1시간봉 개수)
+OP_RB_USE_REGIME = 1                    # 시장 국면 필터 (기준 코인이 이동평균 아래면 신규/추가 매수 금지)
+OP_RB_REGIME_MARKET = "KRW-BTC"         # 리밸런싱 전략의 시장 국면 기준 코인
+OP_RB_REGIME_DAYS = 20                  # 시장 국면 이동평균 기간(일)
+OP_RB_REGIME_EXIT = 1                   # 국면 OFF 이면 보유분 전량 정리 (하락장 방어)
+OP_RB_IS_BUY = 1                        # 리밸런싱 전략 매수 허용 (신규/추가)
+OP_RB_IS_SELL = 1                       # 리밸런싱 전략 매도 허용 (0이면 일부매도/정리 중지, 방어 정리는 OP_FORCE_STOP_WHEN_SELL_OFF 따름)
+OP_RB_INTRABAR_STOP = 1                 # 1이면 1시간 중간에도 총손실 한도(HARD_STOP) 감시
+OP_RB_POLL_SEC = 60                     # 리밸런싱 보유 종목 시세 확인 주기(초)
+OP_RB_SLIPPAGE = 0.001                  # 리밸런싱 모의 체결 슬리피지(편도)
 
 # ----- 출력 / 기록 -----
 OP_PRINT_DEBUG = 1                      # 판단 과정 상세 print
