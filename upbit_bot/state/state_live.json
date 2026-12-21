@@ -13,21 +13,21 @@
  "universe": [
   "KRW-O",
   "KRW-BTC",
-  "KRW-XRP",
   "KRW-ETH",
+  "KRW-XRP",
   "KRW-EGLD",
   "KRW-ONDO",
-  "KRW-MMT",
-  "KRW-FCT2",
   "KRW-STRK",
-  "KRW-PROS",
+  "KRW-FCT2",
+  "KRW-MMT",
   "KRW-META2",
+  "KRW-PROS",
   "KRW-NEAR",
   "KRW-ENA",
   "KRW-PIEVERSE",
   "KRW-XLM"
  ],
- "last_decision": "2026-12-21T13:04:47+09:00",
- "saved_at": "2026-12-21T13:37:29+09:00",
+ "last_decision": "2026-12-21T13:43:17+09:00",
+ "saved_at": "2026-12-21T13:43:17+09:00",
  "saved_host": "GR-RD10-NA104F4"
 }
