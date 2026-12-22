@@ -7,17 +7,17 @@
  "peak": 2000126.174076314,
  "max_dd": -0.0008761740758430614,
  "halt_until": null,
- "last_bar": "2026-12-22T08:00:00+09:00",
+ "last_bar": "2026-12-22T09:00:00+09:00",
  "timeframe": null,
  "regime": false,
  "watch": {
   "KRW-SOL": "재진입 대기 (12-24 08:01 까지)"
  },
- "last_decision": "2026-12-22T08:01:31+09:00",
+ "last_decision": "2026-12-22T09:11:09+09:00",
  "cool": {
   "KRW-SOL": "2026-12-24T08:01:32+09:00"
  },
- "saved_at": "2026-12-22T08:58:03+09:00",
- "saved_host": "GR-RD10-NA104F4",
+ "saved_at": "2026-12-22T09:11:09+09:00",
+ "saved_host": "GR-RD10-NA104EX",
  "regime_last": false
 }
