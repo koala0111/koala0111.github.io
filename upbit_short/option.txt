@@ -1,1 +1,188 @@
+# ============================================================
+#  upbit_short 설정 파일 (option.txt)
+#  - 형식: KEY=VALUE   ( # 이후는 주석 )
+#  - 웹(GitHub)의 option.txt 가 있으면 웹 값이 로컬 값보다 우선합니다.
+#    (웹에서 수정하면 OPTION_POLL_SEC 이내에 재시작 없이 반영)
+#  - 값이 잘못되면 그 항목만 무시하고 (웹 → 로컬 → 기본값) 순으로 대체합니다.
+#  - [로컬 전용] 표시 항목은 웹 값을 무시합니다.
+# ============================================================
 
+# ---------- 모드 / 자금 ----------
+# PAPER=모의매매(주문 안 나감, 기본) / LIVE=실거래. 반드시 PAPER 로 먼저 검증하세요
+TRADE_MODE=PAPER
+# 1=신규 매수 허용 / 0=신규 매수 중지(보유 포지션 청산은 계속 진행)
+BUY_ENABLED=1
+# 이 프로그램이 동시에 투입할 수 있는 최대 금액(원). 다른 프로그램 자금과 분리용
+BUDGET_KRW=100000
+# 1회 매수 금액(원). 최소 6000 (손절 후에도 5000원 이상이어야 매도 가능)
+BUY_KRW=100000
+# 동시 보유 최대 종목 수
+MAX_POSITIONS=5
+# 편도 수수료(%). Upbit KRW 마켓 0.05
+FEE_PCT=0.05
+# 모의매매/백테스트 슬리피지(%) 편도
+PAPER_SLIPPAGE_PCT=0.03
+
+# ---------- 대상 종목 / 시세 ----------
+# 전략 캔들(분): 1,3,5,10,15 중 선택. 5 또는 10 권장
+CANDLE_UNIT=5
+# 종목당 조회 캔들 수(80~200)
+CANDLE_COUNT=120
+# 24시간 거래대금 상위 N개 종목만 감시
+UNIVERSE_SIZE=40
+# 대상 종목 갱신 주기(분)
+UNIVERSE_REFRESH_MIN=30
+# 24시간 거래대금 최소(억원)
+MIN_24H_VALUE_EOK=100
+# 최근 12봉 평균 봉 거래대금 최소(만원)
+MIN_CANDLE_VALUE_MAN=2000
+# 진입 시 허용 최대 호가 스프레드(%)
+MAX_SPREAD_PCT=0.15
+# 매도 5호가 합계가 주문금액의 몇 배 이상이어야 진입
+DEPTH_MULT=3
+# 제외 종목(쉼표). BTC 처럼 심볼만 써도 됨. 기존 프로그램이 보유/거래하는 코인을 넣으면 충돌 방지
+EXCLUDE_COINS=KRW-USDT,KRW-USDC
+# 비어있지 않으면 이 종목들만 거래(쉼표). 예: KRW-XRP,KRW-DOGE
+INCLUDE_ONLY=
+# 1=거래소 투자유의(주의) 표시 종목 제외(유의종목 warning 은 항상 제외)
+SKIP_CAUTION=0
+
+# ---------- 공통 진입 필터 ----------
+# 진입 최소 신호 점수(0~100). 높일수록 거래 감소/정확도 증가
+MIN_SCORE=55
+# ATR(14) 최소 변동성(%) - 너무 안 움직이는 종목 제외
+ATR_MIN_PCT=0.25
+# ATR(14) 최대 변동성(%) - 너무 날뛰는 종목 제외
+ATR_MAX_PCT=3
+# 최근 30봉 중 허용 결측 캔들 수(거래 없는 봉)
+MAX_GAPS=3
+# 최근 3봉 중 이 % 이상 음봉(투매)이 있으면 진입 금지
+PANIC_CANDLE_PCT=3
+# 신호 봉 종가 대비 현재 매도호가가 이 % 이상 올라있으면 추격 금지
+MAX_CHASE_PCT=0.35
+# 신호 봉(양봉) 최소 몸통 크기(%)
+MIN_BODY_PCT=0.1
+# 봉 마감 후 이 초가 지난 신호는 폐기(지연/재접속 직후 방어)
+SIGNAL_MAX_AGE_SEC=90
+
+# ---------- 전략 ON/OFF ----------
+# A. 과매도 반등 전략 사용(1/0)
+SETUP_REBOUND=1
+# B. 상승추세 눌림목 전략 사용(1/0)
+SETUP_PULLBACK=1
+# C. 거래량 동반 단기 돌파 전략 사용(1/0)
+SETUP_BREAKOUT=1
+
+# ---------- A. 과매도 반등 ----------
+# [A] 최근 3봉 RSI 최저가 이 값 이하
+RSI_OVERSOLD=30
+# [A] 현재 RSI 가 이 값 이하(이미 많이 반등했으면 제외)
+RSI_REBOUND_MAX=50
+# [A] 신호봉 거래대금 / 직전20봉 평균 최소 배수
+REBOUND_MIN_VOLR=0.8
+# [A] 볼린저 중심선까지 남은 상승여력 최소(%)
+MIN_ROOM_PCT=0.7
+
+# ---------- B. 추세 눌림목 ----------
+# [B] 직전 12봉 내 RSI 고점이 이 값 이상(최근 힘 있는 상승이 있었을 것)
+PB_RSI_PEAK=62
+# [B] 눌림 후 현재 RSI 하한
+PB_RSI_LOW=40
+# [B] 눌림 후 현재 RSI 상한
+PB_RSI_HIGH=58
+# [B] 종가가 EMA20 위로 이 % 넘게 벌어졌으면 제외(이미 올라감)
+PB_MAX_EXT_PCT=1.2
+
+# ---------- C. 거래량 돌파 ----------
+# [C] 돌파 기준 직전 N봉 고가
+BO_LOOKBACK=12
+# [C] 거래대금 급증 배수(직전20봉 평균 대비)
+BO_VOL_MULT=2.5
+# [C] 돌파봉 최소 몸통(%)
+BO_MIN_BODY_PCT=0.4
+# [C] 돌파봉 최대 몸통(%) - 이미 급등한 봉 제외
+BO_MAX_BODY_PCT=3
+# [C] RSI 과열 상한
+BO_RSI_MAX=78
+# [C] 윗꼬리/봉전체 비율 상한(0~1)
+BO_MAX_WICK=0.35
+
+# ---------- 시장 상태(BTC) 필터 ----------
+# BTC 급락 판단 구간(분)
+CRASH_WINDOW_MIN=30
+# BTC 가 위 구간에서 이 % 이상 하락하면 신규진입 중지
+BTC_CRASH_PCT=1.5
+# 급락 감지 후 신규진입 중지 시간(분)
+BTC_CRASH_PAUSE_MIN=30
+# 약세장(BTC EMA20<EMA60)에서 매수금액 비율(0.3~1.0)
+WEAK_SIZE_RATIO=0.6
+# 약세장에서도 돌파 전략 허용(1/0). 기본 0
+WEAK_ALLOW_BREAKOUT=0
+
+# ---------- 청산(익절/손절/트레일링/시간) ----------
+# 익절 최소(%). 왕복 비용(약 0.2%) 보다 충분히 커야 함
+TP_MIN_PCT=0.7
+# 익절 최대(%)
+TP_MAX_PCT=1.6
+# 익절 = ATR% x 이 값 (TP_MIN~TP_MAX 로 제한)
+TP_ATR_MULT=1.2
+# 손절 최소(%)
+SL_MIN_PCT=0.9
+# 손절 최대(%)
+SL_MAX_PCT=1.6
+# 손절 = ATR% x 이 값 (SL_MIN~SL_MAX 로 제한)
+SL_ATR_MULT=1.5
+# 이익이 이 %를 넘으면 트레일링 스탑 시작
+TRAIL_START_PCT=0.55
+# 트레일링: 고점 대비 이 % 하락 시 청산
+TRAIL_GAP_PCT=0.3
+# 트레일링 작동 후 최소 보장 수익(진입가 대비 %)
+BE_LOCK_PCT=0.2
+# 최대 보유시간(분). 초과 시 시장가 청산(자금 회전)
+MAX_HOLD_MIN=45
+# 보유시간 절반 경과 후 이 % 이상 이익이면 조기 청산
+EARLY_PROFIT_PCT=0.35
+# [C] 돌파 전략은 최대 보유시간을 이 비율로 단축
+BREAKOUT_HOLD_RATIO=0.7
+
+# ---------- 리스크 관리 ----------
+# 하루 실현손실이 이 금액(원)에 도달하면 당일 신규진입 중지(0=사용안함, KST 0시 초기화)
+DAILY_LOSS_LIMIT_KRW=5000
+# 하루 실현이익이 이 금액 이상이면 당일 신규진입 중지(0=사용안함)
+DAILY_PROFIT_TARGET_KRW=0
+# 하루 최대 거래 횟수(0=무제한)
+MAX_DAILY_TRADES=0
+# 연속 손실 N회 시 휴식
+MAX_CONSEC_LOSSES=4
+# 연속 손실 후 신규진입 휴식 시간(분)
+LOSS_PAUSE_MIN=30
+# 같은 종목 재진입 금지(분) - 청산 후
+COIN_COOLDOWN_MIN=30
+# 손실 청산 후 같은 종목 재진입 금지(분)
+COIN_LOSS_COOLDOWN_MIN=90
+# 2초 사이 이 % 이상 튀는 비정상 시세는 한 번 더 확인 후 반영
+SPIKE_FILTER_PCT=8
+
+# ---------- 시스템 ----------
+# 보유 종목 시세 확인 주기(초). 낮을수록 빠른 손절/익절, API 호출 증가
+POS_POLL_SEC=2
+# 봉 마감 후 스캔 시작까지 대기(초) - 확정 캔들 반영 대기
+SCAN_DELAY_SEC=2
+# 웹(GitHub) option.txt 확인 주기(초)
+OPTION_POLL_SEC=60
+# DEBUG / INFO / WARNING / ERROR
+LOG_LEVEL=INFO
+
+# ---------- GitHub / 웹 ----------
+# [로컬 전용] GitHub 저장소 owner/repo (웹 option.txt 가 있는 곳)
+GITHUB_REPO=koala0111/upbit_short
+# [로컬 전용] 브랜치
+GITHUB_BRANCH=main
+# [로컬 전용] 저장소 내 하위 폴더(루트면 비움). 예: upbit_short
+GITHUB_PATH=
+# [로컬 전용] GitHub Pages 주소(토큰 없을 때/API 실패 시 option.txt 조회에 사용)
+WEB_BASE_URL=https://koala0111.github.io/upbit_short/
+# status.json(현황) 을 GitHub 에 주기 업로드(1/0). 공개 저장소면 손익이 공개됨에 주의
+GITHUB_UPLOAD=1
+# status.json 업로드 주기(초, 최소 300). Pages 빌드 한도 때문에 600 이상 권장
+UPLOAD_INTERVAL_SEC=600
