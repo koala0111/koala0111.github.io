@@ -1,23 +1,32 @@
 {
- "cash": 1999625.86098959,
+ "cash": 999125.8614588244,
  "capital_set": 2000000.0,
  "capital0": 2000000.0,
- "positions": {},
+ "positions": {
+  "KRW-SOL": {
+   "qty": 12.50781738,
+   "cost": 1000499.9995307656,
+   "entry_px": 79989.975,
+   "last": 79900.0,
+   "hi": 79950.0,
+   "lo": 79900.0,
+   "adds": 0,
+   "t0": "2026-12-24T12:01:33+09:00"
+  }
+ },
  "pending": [],
  "peak": 2000126.174076314,
  "max_dd": -0.0008761740758430614,
  "halt_until": null,
- "last_bar": "2026-12-22T09:00:00+09:00",
+ "last_bar": "2026-12-24T12:00:00+09:00",
  "timeframe": null,
- "regime": false,
+ "regime": true,
  "watch": {
-  "KRW-SOL": "재진입 대기 (12-24 08:01 까지)"
+  "KRW-SOL": "보유 평가 1,000,000원 (추매 0회)"
  },
- "last_decision": "2026-12-22T09:11:09+09:00",
- "cool": {
-  "KRW-SOL": "2026-12-24T08:01:32+09:00"
- },
- "saved_at": "2026-12-22T09:11:09+09:00",
+ "last_decision": "2026-12-24T12:01:33+09:00",
+ "cool": {},
+ "saved_at": "2026-12-24T12:01:33+09:00",
  "saved_host": "GR-RD10-NA104EX",
- "regime_last": false
+ "regime_last": true
 }
