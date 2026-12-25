@@ -3,17 +3,39 @@
  "capital_set": 2000000.0,
  "capital0": 2000000.0,
  "positions": {},
- "pending": [],
+ "pending": [
+  {
+   "identifier": "ub-b-POWR-1798171296",
+   "side": "BUY",
+   "market": "KRW-POWR",
+   "ts": 1798171296.0092514,
+   "ctx": {
+    "ref_price": 62.5,
+    "signal_price": 63.0,
+    "bid": 62.5,
+    "ask": 62.9,
+    "equity_before": 1979738,
+    "cash_before": 1979738,
+    "regime_on": true,
+    "reason": "entry",
+    "stop": 50.823138111207015,
+    "atr": 1.6315454982841082,
+    "score": 8.80663215812419,
+    "mom": 0.22807017543859653,
+    "signal_time": "2026-12-25 09:00:00"
+   }
+  }
+ ],
  "peak": 2000483.9532782263,
- "max_dd": -0.010160489329840261,
+ "max_dd": -0.01037035069259129,
  "halt_until": null,
- "last_bar": "2026-12-25T01:00:00+09:00",
+ "last_bar": "2026-12-25T09:00:00+09:00",
  "timeframe": "4h",
  "regime": true,
  "universe": [
   "KRW-BTC",
-  "KRW-O",
   "KRW-META2",
+  "KRW-O",
   "KRW-ETH",
   "KRW-XCN",
   "KRW-DIA",
@@ -21,13 +43,13 @@
   "KRW-RITUAL",
   "KRW-TOSHI",
   "KRW-BMT",
-  "KRW-ENA",
+  "KRW-STRK",
   "KRW-BABY",
-  "KRW-HOME",
-  "KRW-ONDO",
-  "KRW-BIRB"
+  "KRW-ENA",
+  "KRW-BIRB",
+  "KRW-ONDO"
  ],
- "last_decision": "2026-12-25T01:01:37+09:00",
- "saved_at": "2026-12-25T02:11:13+09:00",
+ "last_decision": "2026-12-25T09:01:35+09:00",
+ "saved_at": "2026-12-25T13:01:36+09:00",
  "saved_host": "GR-RD10-NA104EX"
 }
