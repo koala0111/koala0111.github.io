@@ -1,31 +1,13 @@
 {
- "cash": 1906363.1467603885,
+ "cash": 1951114.4010392427,
  "capital_set": 2000000.0,
  "capital0": 2000000.0,
- "positions": {
-  "KRW-UP2": {
-   "qty": 864.35600578,
-   "entry_px": 69.1,
-   "stop": 49.442807535854236,
-   "cost": 59756.8634993977,
-   "last": 53.6,
-   "hi": 80.9,
-   "lo": 52.2,
-   "t0": "2026-12-25T13:01:37+09:00",
-   "signal_price": 69.5,
-   "signal_time": "2026-12-25 09:00:00",
-   "atr": 3.1323425168107653,
-   "score": 4.865760365725742,
-   "mom": 0.2192982456140351,
-   "entry_fee": 29.863499999699,
-   "entry_slip": -0.575539568345329
-  }
- },
+ "positions": {},
  "pending": [],
  "peak": 2000483.9532782263,
- "max_dd": -0.024429033268779876,
+ "max_dd": -0.024797235758315828,
  "halt_until": null,
- "last_bar": "2026-12-28T13:00:00+09:00",
+ "last_bar": "2026-12-28T17:00:00+09:00",
  "timeframe": "4h",
  "regime": true,
  "universe": [
@@ -34,18 +16,18 @@
   "KRW-SAHARA",
   "KRW-BIGTIME",
   "KRW-META2",
-  "KRW-VTHO",
-  "KRW-PIEVERSE",
-  "KRW-XCN",
   "KRW-O",
-  "KRW-CASHCAT",
+  "KRW-VTHO",
   "KRW-HOLO",
+  "KRW-XCN",
+  "KRW-CASHCAT",
   "KRW-AXIS",
-  "KRW-ID",
+  "KRW-PIEVERSE",
   "KRW-HOME",
-  "KRW-PROM"
+  "KRW-NEAR",
+  "KRW-ONDO"
  ],
- "last_decision": "2026-12-28T13:01:36+09:00",
- "saved_at": "2026-12-28T13:01:36+09:00",
+ "last_decision": "2026-12-28T17:01:36+09:00",
+ "saved_at": "2026-12-28T17:01:36+09:00",
  "saved_host": "GR-RD10-NA104F4"
 }
