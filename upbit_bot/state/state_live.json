@@ -25,7 +25,7 @@
    "entry_px": 69.1,
    "stop": 49.442807535854236,
    "cost": 59756.8634993977,
-   "last": 56.6,
+   "last": 60.1,
    "hi": 80.9,
    "lo": 52.8,
    "t0": "2026-12-25T13:01:37+09:00",
@@ -50,19 +50,19 @@
   "KRW-BIGTIME",
   "KRW-SAHARA",
   "KRW-ETH",
-  "KRW-ID",
-  "KRW-CFG",
   "KRW-POKT",
   "KRW-PIEVERSE",
+  "KRW-ID",
   "KRW-O",
-  "KRW-MOVE",
+  "KRW-XCN",
   "KRW-CASHCAT",
-  "KRW-MIRA",
-  "KRW-DIA",
+  "KRW-VTHO",
+  "KRW-CFG",
   "KRW-PROM",
-  "KRW-DOS"
+  "KRW-HOLO",
+  "KRW-STRK"
  ],
- "last_decision": "2026-12-28T09:01:36+09:00",
- "saved_at": "2026-12-28T09:43:08+09:00",
- "saved_host": "GR-RD10-NA104EX"
+ "last_decision": "2026-12-28T10:23:12+09:00",
+ "saved_at": "2026-12-28T10:23:12+09:00",
+ "saved_host": "GR-RD10-NA104F4"
 }
