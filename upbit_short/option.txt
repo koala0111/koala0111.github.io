@@ -29,7 +29,7 @@ CANDLE_UNIT=5
 # 종목당 조회 캔들 수(80~200)
 CANDLE_COUNT=120
 # 24시간 거래대금 상위 N개 종목만 감시
-UNIVERSE_SIZE=40
+UNIVERSE_SIZE=60
 # 대상 종목 갱신 주기(분)
 UNIVERSE_REFRESH_MIN=30
 # 24시간 거래대금 최소(억원)
@@ -37,7 +37,7 @@ MIN_24H_VALUE_EOK=100
 # 최근 12봉 평균 봉 거래대금 최소(만원)
 MIN_CANDLE_VALUE_MAN=2000
 # 진입 시 허용 최대 호가 스프레드(%)
-MAX_SPREAD_PCT=0.15
+MAX_SPREAD_PCT=0.2
 # 매도 5호가 합계가 주문금액의 몇 배 이상이어야 진입
 DEPTH_MULT=3
 # 제외 종목(쉼표). BTC 처럼 심볼만 써도 됨. 기존 프로그램이 보유/거래하는 코인을 넣으면 충돌 방지
@@ -53,7 +53,7 @@ MIN_SCORE=55
 # ATR(14) 최소 변동성(%) - 너무 안 움직이는 종목 제외
 ATR_MIN_PCT=0.25
 # ATR(14) 최대 변동성(%) - 너무 날뛰는 종목 제외
-ATR_MAX_PCT=3
+ATR_MAX_PCT=2
 # 최근 30봉 중 허용 결측 캔들 수(거래 없는 봉)
 MAX_GAPS=3
 # 최근 3봉 중 이 % 이상 음봉(투매)이 있으면 진입 금지
@@ -62,6 +62,14 @@ PANIC_CANDLE_PCT=3
 MAX_CHASE_PCT=0.35
 # 신호 봉(양봉) 최소 몸통 크기(%)
 MIN_BODY_PCT=0.1
+# 신호봉 거래대금이 직전 20봉 평균의 이 배수 미만이면 진입 금지(펌프 후 식은 종목 회피)
+MIN_VOLR=0.5
+# 변동성 보정 금액: 손절폭이 이 값(%)보다 크면 매수금액을 (이 값/손절폭) 비율로 축소
+RISK_REF_SL_PCT=0.9
+# 변동성 보정으로 줄어드는 최소 비율(0.1~1.0)
+MIN_SIZE_RATIO=0.5
+# 허용 스프레드 = min(MAX_SPREAD_PCT, 익절폭 x 이 값)
+SPREAD_TP_RATIO=0.3
 # 봉 마감 후 이 초가 지난 신호는 폐기(지연/재접속 직후 방어)
 SIGNAL_MAX_AGE_SEC=90
 
@@ -121,29 +129,35 @@ WEAK_ALLOW_BREAKOUT=0
 
 # ---------- 청산(익절/손절/트레일링/시간) ----------
 # 익절 최소(%). 왕복 비용(약 0.2%) 보다 충분히 커야 함
-TP_MIN_PCT=0.7
+TP_MIN_PCT=0.6
 # 익절 최대(%)
 TP_MAX_PCT=1.6
 # 익절 = ATR% x 이 값 (TP_MIN~TP_MAX 로 제한)
 TP_ATR_MULT=1.2
 # 손절 최소(%)
-SL_MIN_PCT=0.9
+SL_MIN_PCT=0.8
 # 손절 최대(%)
-SL_MAX_PCT=1.6
+SL_MAX_PCT=1.2
 # 손절 = ATR% x 이 값 (SL_MIN~SL_MAX 로 제한)
-SL_ATR_MULT=1.5
+SL_ATR_MULT=1.3
 # 이익이 이 %를 넘으면 트레일링 스탑 시작
-TRAIL_START_PCT=0.55
+TRAIL_START_PCT=0.45
 # 트레일링: 고점 대비 이 % 하락 시 청산
-TRAIL_GAP_PCT=0.3
+TRAIL_GAP_PCT=0.25
 # 트레일링 작동 후 최소 보장 수익(진입가 대비 %)
 BE_LOCK_PCT=0.2
 # 최대 보유시간(분). 초과 시 시장가 청산(자금 회전)
-MAX_HOLD_MIN=45
+MAX_HOLD_MIN=35
 # 보유시간 절반 경과 후 이 % 이상 이익이면 조기 청산
-EARLY_PROFIT_PCT=0.35
+EARLY_PROFIT_PCT=0.3
 # [C] 돌파 전략은 최대 보유시간을 이 비율로 단축
 BREAKOUT_HOLD_RATIO=0.7
+# 최대보유시간의 이 비율이 지나면 손절선을 진입가 쪽으로 당김
+SL_TIGHTEN_AFTER=0.5
+# 당겨진 손절폭 = 원래 손절폭 x 이 값
+SL_TIGHTEN_RATIO=0.6
+# 최대보유시간의 이 비율이 지나면 조기 이익실현(EARLY_PROFIT_PCT) 허용
+EARLY_AFTER=0.33
 
 # ---------- 리스크 관리 ----------
 # 하루 실현손실이 이 금액(원)에 도달하면 당일 신규진입 중지(0=사용안함, KST 0시 초기화)
@@ -157,15 +171,17 @@ MAX_CONSEC_LOSSES=4
 # 연속 손실 후 신규진입 휴식 시간(분)
 LOSS_PAUSE_MIN=30
 # 같은 종목 재진입 금지(분) - 청산 후
-COIN_COOLDOWN_MIN=30
+COIN_COOLDOWN_MIN=15
 # 손실 청산 후 같은 종목 재진입 금지(분)
-COIN_LOSS_COOLDOWN_MIN=90
+COIN_LOSS_COOLDOWN_MIN=60
+# 손절(SL) 청산된 종목은 이 시간(분) 동안 재진입 금지
+COIN_SL_BAN_MIN=240
 # 2초 사이 이 % 이상 튀는 비정상 시세는 한 번 더 확인 후 반영
 SPIKE_FILTER_PCT=8
 
 # ---------- 시스템 ----------
 # 보유 종목 시세 확인 주기(초). 낮을수록 빠른 손절/익절, API 호출 증가
-POS_POLL_SEC=2
+POS_POLL_SEC=1
 # 봉 마감 후 스캔 시작까지 대기(초) - 확정 캔들 반영 대기
 SCAN_DELAY_SEC=2
 # 웹(GitHub) option.txt 확인 주기(초)
@@ -182,7 +198,7 @@ GITHUB_BRANCH=main
 GITHUB_PATH=
 # [로컬 전용] GitHub Pages 주소(토큰 없을 때/API 실패 시 option.txt 조회에 사용)
 WEB_BASE_URL=https://koala0111.github.io/upbit_short/
-# status.json(현황) 을 GitHub 에 주기 업로드(1/0). 공개 저장소면 손익이 공개됨에 주의
+# status.txt(현황, 읽기 쉬운 텍스트) 을 GitHub 에 주기 업로드(1/0). 공개 저장소면 손익이 공개됨에 주의
 GITHUB_UPLOAD=1
 # status.json 업로드 주기(초, 최소 300). Pages 빌드 한도 때문에 600 이상 권장
 UPLOAD_INTERVAL_SEC=600
