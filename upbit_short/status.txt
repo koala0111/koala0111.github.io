@@ -1,21 +1,61 @@
 ==============================================================================
- upbit_short 현황   (갱신 2026-12-28 10:22:27 KST)
+ upbit_short 현황   (갱신 2026-12-28 10:32:28 KST)
 ==============================================================================
  모드      : 모의매매(PAPER)
- 시장(BTC)  : 확인중  
+ 시장(BTC)  : 약세(축소운용)  BTC 30m -0.35% / 60m -0.32% / EMA20<EMA60
  신규진입  : 가능
- 감시 종목  : 0개   보유 0/5   투입 0 / 예산 100,000 원
- 최근 스캔  : 대기
+ 감시 종목  : 15개   보유 0/5   투입 0 / 예산 100,000 원
+ 최근 스캔  : 10:30 스캔 15종목(오류/무거래 0) 신호 0건 [WEAK] 3.1s
 
 [ 손익 ]
- 오늘 :           +0 원   거래   0회  승   0  승률   0.0%
- 누적 :           +0 원   거래   0회  승   0  승률   0.0%
+ 오늘 :         -773 원   거래   3회  승   1  승률  33.3%
+ 누적 :       -4,214 원   거래  39회  승  24  승률  61.5%
 
 [ 보유 포지션 ] 0개
  (없음)
 
-[ 최근 거래 ] 최신 0건 (최신순)
- (아직 거래 없음)
+[ 최근 거래 ] 최신 39건 (최신순)
+ 청산시각             종목          전략       모드    보유(분)     수익률     손익(원)  사유    
+ ------------------------------------------------------------------------------------------
+ 2026-12-28 09:25:06  KRW-XRP       REBOUND    PAPER       45.0     -0.25%         -152  TIME    
+ 2026-12-28 01:55:20  KRW-PIEVERSE  PULLBACK   PAPER       30.3     -1.80%       -1,804  SL      
+ 2026-12-28 00:30:12  KRW-PIEVERSE  BREAKOUT   PAPER        5.1     +1.18%       +1,184  TP      
+ 2026-12-27 22:12:31  KRW-POKT      BREAKOUT   PAPER        2.4     +1.48%       +1,479  TP      
+ 2026-12-27 22:00:28  KRW-BIGTIME   REBOUND    PAPER       15.4     -1.95%       -1,945  SL      
+ 2026-12-27 18:38:48  KRW-BIGTIME   PULLBACK   PAPER        3.7     -2.76%       -2,760  SL      
+ 2026-12-27 18:17:24  KRW-CFG       PULLBACK   PAPER       12.3     +0.68%         +681  TP      
+ 2026-12-27 16:50:43  KRW-PIEVERSE  PULLBACK   PAPER       25.6     +0.24%         +241  TIME_TP 
+ 2026-12-26 19:14:05  KRW-ORCA      PULLBACK   PAPER       14.0     +0.79%         +475  TRAIL   
+ 2026-12-26 18:25:51  KRW-MOCA      PULLBACK   PAPER       10.8     -1.73%       -1,036  SL      
+ 2026-12-26 15:09:36  KRW-MOCA      PULLBACK   PAPER        9.5     +0.41%         +243  TRAIL   
+ 2026-12-26 14:46:49  KRW-MOVE      PULLBACK   PAPER        1.7     +0.40%         +240  TRAIL   
+ 2026-12-26 14:04:52  KRW-SOL       REBOUND    PAPER       34.8     +0.27%         +164  TIME_TP 
+ 2026-12-26 12:56:06  KRW-ETH       REBOUND    PAPER       36.0     -1.05%         -632  SL      
+ 2026-12-26 09:40:49  KRW-BAT       BREAKOUT   PAPER        0.7     +0.35%         +355  TRAIL   
+ 2026-12-26 08:30:07  KRW-SOL       PULLBACK   PAPER       45.0     -0.34%         -340  TIME    
+ 2026-12-26 07:36:35  KRW-ETH       BREAKOUT   PAPER       31.5     -0.62%         -623  TIME    
+ 2026-12-26 06:52:53  KRW-UP2       PULLBACK   PAPER       22.8     -1.14%         -685  SL      
+ 2026-12-26 00:59:47  KRW-ETH       REBOUND    PAPER       39.7     +0.27%         +159  TIME_TP 
+ 2026-12-25 20:57:01  KRW-XRP       PULLBACK   PAPER       36.9     +0.29%         +289  TIME_TP 
+ 2026-12-25 19:59:32  KRW-NEAR      BREAKOUT   PAPER       19.4     -1.03%       -1,030  SL      
+ 2026-12-25 19:35:44  KRW-ETH       BREAKOUT   PAPER        5.6     +0.62%         +621  TP      
+ 2026-12-25 19:16:36  KRW-DOGE      BREAKOUT   PAPER       31.5     -0.16%         -160  TIME    
+ 2026-12-25 17:50:08  KRW-BTC       PULLBACK   PAPER       45.0     -0.13%         -130  TIME    
+ 2026-12-25 16:56:07  KRW-NEAR      BREAKOUT   PAPER        6.0     +0.17%         +167  TRAIL   
+ 2026-12-25 12:15:07  KRW-DOGE      PULLBACK   PAPER       45.0     -0.90%         -897  TIME    
+ 2026-12-25 11:13:34  KRW-CTC       PULLBACK   PAPER       23.5     +0.39%         +389  TIME_TP 
+ 2026-12-25 10:05:06  KRW-XRP       PULLBACK   PAPER       45.0     +0.02%          +23  TIME    
+ 2026-12-25 08:41:43  KRW-DOGE      PULLBACK   PAPER       31.6     +0.28%         +284  TIME_TP 
+ 2026-12-25 02:55:07  KRW-BTC       PULLBACK   PAPER       45.0     -0.76%         -756  TIME    
+ 2026-12-25 02:05:21  KRW-XRP       PULLBACK   PAPER       25.2     +0.29%         +295  TIME_TP 
+ 2026-12-25 01:19:15  KRW-SOL       PULLBACK   PAPER       24.2     +0.26%         +262  TIME_TP 
+ 2026-12-25 00:20:09  KRW-STRK      PULLBACK   PAPER        5.1     +0.08%          +80  TRAIL   
+ 2026-12-24 23:50:51  KRW-XRP       BREAKOUT   PAPER        0.8     +0.58%         +578  TP      
+ 2026-12-24 23:05:06  KRW-ETH       PULLBACK   PAPER       45.0     -0.58%         -584  TIME    
+ 2026-12-24 20:33:33  KRW-WLFI      PULLBACK   PAPER       23.5     +0.28%         +278  TIME_TP 
+ 2026-12-24 18:36:11  KRW-WLFI      PULLBACK   PAPER       31.1     +0.28%         +282  TIME_TP 
+ 2026-12-24 17:26:27  KRW-HOME      REBOUND    PAPER        1.4     +0.24%         +241  TRAIL   
+ 2026-12-24 17:01:52  KRW-XRP       PULLBACK   PAPER       36.8     +0.31%         +310  TIME_TP 
 
 * 약어  전략: REBOUND=과매도반등 PULLBACK=추세눌림 BREAKOUT=거래량돌파
         사유: TP=익절 SL=손절 SL_T=타이트손절 TRAIL=트레일링 TIME=시간청산 TIME_TP=조기이익 MANUAL=수동
