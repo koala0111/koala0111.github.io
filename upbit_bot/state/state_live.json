@@ -7,7 +7,7 @@
  "peak": 2000483.9532782263,
  "max_dd": -0.0317982511708087,
  "halt_until": null,
- "last_bar": "2026-12-30T05:00:00+09:00",
+ "last_bar": "2026-12-30T13:00:00+09:00",
  "timeframe": "4h",
  "regime": false,
  "universe": [
@@ -16,18 +16,18 @@
   "KRW-HOME",
   "KRW-ETH",
   "KRW-TRUST",
-  "KRW-ZRX",
-  "KRW-POD",
-  "KRW-HYPER",
   "KRW-MEME2",
-  "KRW-O",
-  "KRW-META2",
+  "KRW-ZRX",
   "KRW-DIA",
-  "KRW-KMNO",
   "KRW-NEAR",
-  "KRW-SAHARA"
+  "KRW-POD",
+  "KRW-O",
+  "KRW-FF",
+  "KRW-KMNO",
+  "KRW-STRK",
+  "KRW-HYPER"
  ],
- "last_decision": "2026-12-30T05:01:36+09:00",
- "saved_at": "2026-12-30T05:01:36+09:00",
+ "last_decision": "2026-12-30T13:01:35+09:00",
+ "saved_at": "2026-12-30T14:13:32+09:00",
  "saved_host": "GR-RD10-NA104F4"
 }
